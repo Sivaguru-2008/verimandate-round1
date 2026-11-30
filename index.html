@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeriMandate — Perfios × Techfest, IIT Bombay (Round 1)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
+      --emerald: #047857;
+      --emerald-soft: #ecfdf5;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --purple: #6d28d9;
+      --purple-soft: #f5f3ff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 1px solid #1e293b;
+    }
+
+    .topbar-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #93c5fd;
+    }
+
+    .topbar-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #f8fafc;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      background: #334155;
+      border-color: #475569;
+    }
+
+    .btn-primary {
+      background: #2563eb;
+      border-color: #3b82f6;
+    }
+
+    .btn-primary:hover {
+      background: #1d4ed8;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 32px auto 64px;
+      padding: 0 20px;
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px 36px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+      margin-bottom: 24px;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+    }
+
+    .badge-emerald {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border-color: #a7f3d0;
+    }
+
+    .badge-purple {
+      background: var(--purple-soft);
+      color: var(--purple);
+      border-color: #ddd6fe;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(24px, 3.2vw, 34px);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: #0f172a;
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 16px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px 32px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 18px;
+      font-weight: 700;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    p {
+      margin: 0 0 12px;
+      color: #1e293b;
+      font-size: 15px;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    .stage-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .stage-box {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 14px 18px;
+      background: #fafcff;
+    }
+
+    .stage-box.stage-amber {
+      border-left-color: #d97706;
+      background: #fffdf7;
+    }
+
+    .stage-box.stage-purple {
+      border-left-color: #7c3aed;
+      background: #fcfaff;
+    }
+
+    .stage-title {
+      font-weight: 700;
+      font-size: 14.5px;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+
+    .stage-box p {
+      font-size: 14.2px;
+      margin: 0;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+      background: #f1f5f9;
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: #0f172a;
+    }
+
+    .diagram-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+
+    .diagram-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .diagram-header h2 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .diagram-hint {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .diagram-wrap {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #ffffff;
+      cursor: zoom-in;
+    }
+
+    .diagram-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.9);
+      z-index: 100;
+      padding: 24px;
+      align-items: center;
+      justify-content: center;
+      cursor: zoom-out;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 96vw;
+      max-height: 94vh;
+      border-radius: 10px;
+      background: #ffffff;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 32px;
+    }
+
+    @media print {
+      .topbar, .diagram-hint { display: none !important; }
+      body { background: #ffffff; }
+      .container { margin: 0; max-width: 100%; padding: 0; }
+      .card, .hero, .diagram-card {
+        box-shadow: none;
+        break-inside: avoid;
+        border-color: #cbd5e1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-label">Perfios × Techfest, IIT Bombay · Agentic AI in BFSI 2026 · Round 1</div>
+    <div class="topbar-actions">
+      <a class="btn" href="#architecture">Architecture Diagram</a>
+      <button class="btn btn-primary" onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="badges">
+        <span class="badge">Theme 2: Fraud Detection &amp; Prevention</span>
+        <span class="badge badge-emerald">Problem 2: Know Your Agent (KYA)</span>
+        <span class="badge badge-purple">&lt;10 ms CPU Sidecar + Off-Path HRCIA</span>
+      </div>
+      <h1>VeriMandate: Stateful Delegation-Execution Reconciliation and Epistemic Cost-Optimal Trust Scoring for Agentic Banking</h1>
+      <p class="subtitle">Real-Time Detection, Mandate Verification, and Epistemic Rupee-Cost Optimal Trust Scoring for AI Agents in Banking</p>
+    </section>
+
+    <section class="diagram-card" id="architecture">
+      <div class="diagram-header">
+        <h2>System Architecture &amp; Decision Flow</h2>
+        <span class="diagram-hint">Click diagram to inspect full resolution</span>
+      </div>
+      <div class="diagram-wrap" onclick="document.getElementById('lightbox').classList.add('open')">
+        <img src="./architecture.png" alt="VeriMandate System Architecture & Decision Flow" />
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">1</span> Problem &amp; Domain Chosen</h2>
+      <p>We select <strong>Theme 2: Fraud Detection &amp; Prevention — Problem 2: Know Your Agent (KYA): Real-Time Detection and Trust Scoring for AI Agents in Banking</strong>. As UPI Circle / Agentic UPI and Google/FIDO AP2 open banking rails to autonomous AI agents, securing delegated payments under sub-100 ms latency directly aligns with our team's strengths in statistical ML, applied cryptography, and financial security.</p>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">2</span> Understanding of the Challenge</h2>
+      <p>KYA cannot be solved by binary bot blockers or static token checks. Classical behavioral tools equate non-human execution with malice—blocking legitimate authorized agents (₹500 UX/churn penalty) while failing on pure API sessions lacking pointer streams. Conversely, static AP2 mandates verify only post-reasoning caps (<code>amount &le; cap</code>, valid signature). Indirect prompt injection via poisoned invoices or web pages subverts an authorized agent before mandate fulfillment, redirecting funds to mule payees inside valid caps. Because a bank cannot observe external cross-origin prompts or documents, it must infer compromise strictly from bank-observable timing, signer authority mode, principal baselines, and counterparty velocity.</p>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">3</span> Proposed Approach &amp; Agent Architecture</h2>
+      <p>VeriMandate is an inline Authorization and Session Risk Sidecar (FastAPI + SQLite WAL + LightGBM) pairing four synchronous stages (&lt;10 ms CPU target) with one off-path investigative AI agent:</p>
+      <div class="stage-grid">
+        <div class="stage-box">
+          <div class="stage-title">Stage 1 — Actor Classifier (Head A)</div>
+          <p>A 3-class LightGBM separates <code>human</code>, <code>scripted_bot</code>, and <code>llm_agent</code> via finite-sample-stable statistics: median/IQR inter-keystroke intervals (IKI), stabilized Context-Conditioned Latency Ratios (CCLR, pre-commit hesitation vs. navigation), LLM pause-to-burst ratios, and Dirichlet-smoothed Markov transition log-likelihoods, with native NaN routing for API-only traces.</p>
+        </div>
+        <div class="stage-box">
+          <div class="stage-title">Stage 2 — Mandate &amp; Stateful Ledger</div>
+          <p>Using <code>joserfc</code> and <code>cryptography</code>, we verify IETF RFC 9901 ES256 SD-JWTs (RFC 7800 <code>cnf</code> Proof-of-Possession, salted disclosures) and NPCI UPI Circle limits (₹5,000/tx, ₹15,000/month, 24-hour ₹5,000 cooling) in an atomic SQLite WAL nonce and spend ledger—separating Human-Present (<code>HP_CLOSED</code>, user Trusted-Surface key bound to exact payee/amount) from Human-Not-Present (<code>HNP_OPEN</code>, agent key fulfilling an open mandate).</p>
+        </div>
+        <div class="stage-box">
+          <div class="stage-title">Stage 3 — Orthogonalized Fraud Scorer (Head B)</div>
+          <p>Trained on 5-fold out-of-fold Head A posteriors with monotonic risk constraints, Head B scores server-verified privilege mutations (<code>HNP_OPEN</code> paying newly added or recently edited beneficiaries), empirical-Bayes 90-day principal baselines, vendor bill spikes, and 1-hour cross-account payee fan-in.</p>
+        </div>
+        <div class="stage-box stage-amber">
+          <div class="stage-title">Stage 4 — Epistemic Rupee-Cost Engine</div>
+          <p>Prior-anchored logistic calibration with Laplace covariance combines with Ledoit–Wolf Mahalanobis OOD distance inside MacKay's Bayesian sigmoid integral. Unseen benign frameworks temper smoothly toward ₹20 <code>step_up</code> (out-of-band ES256 passkey ratification) rather than ₹500 <code>block</code>. Exact expected-cost minimization selects <code>{allow, step_up, hold, block}</code> with a monotonic 0–100 <code>AgentTrustScore</code> and C++ TreeSHAP + policy reason codes.</p>
+        </div>
+        <div class="stage-box stage-purple">
+          <div class="stage-title">Off-Path Agentic Layer (HRCIA)</div>
+          <p>Inline scoring stays 100% deterministic. Only <code>hold</code> alerts asynchronously invoke our bounded Hold-Resolution &amp; Campaign Investigation Agent (max 5 read-only SQL/graph hops, 4.0s timeout, deterministic SQL fallback) to correlate multi-victim mule clusters for human disposition.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">4</span> Minimum Viable Scope</h2>
+      <p>By Finals, we will demo live: (1) <code>/v1/kya/evaluate</code> behind a MockBank web/API app returning <code>agent_class</code>, <code>AgentTrustScore</code> (0–100), <code>action</code>, plain-language reason codes, and CPU <code>latency_ms</code> across live human, authorized-agent, and malicious-agent sessions; (2) our reproducible <strong>VeriBench-KYA-1500</strong> dataset (1,500 sessions including &ge;120 consented human sessions across &ge;16 disjoint volunteers, exceeding the 1,000/50 floor, plus unseen holdouts) with generator and labels; and (3) all mandatory metrics with deep Track 2 and Track 3 coverage.</p>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">5</span> Stretch Ambitions</h2>
+      <p>We target all three stretch goals: (1) stateful RFC 9901 ES256 SD-JWT + UPI Circle scope/frequency/cooling checks; (2) five documented typologies (prompt-injected open-mandate diversion, payee alias-swap, split-smurfing under caps, coordinated mule fan-in, and automated ATO); and (3) Hard-Mode evaluation against agents replaying Aalto human digram IKIs and Fitts pauses, reporting Head A degradation vs. Head B interception separately.</p>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">6</span> Expected Impact</h2>
+      <p>Deployed ahead of payment switches or EFM engines (Perfios Clari5) under RBI/2025-26/79 risk-based authentication, VeriMandate approves recurring customer agents without false-decline churn while stopping instant-payment fraud (93.3% unrecovered loss rate)—measured via Expected Rupee Cost/1,000 sessions, legitimate-agent false-block rate (&le;1%), fraud bps prevented, and SOC Hold triage time saved.</p>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">7</span> Novelty / Differentiation</h2>
+      <p>Beyond binary bot detectors or stateless AP2 checks, VeriMandate: (1) reconciles <code>HP_CLOSED</code> vs. <code>HNP_OPEN</code> signer authority with server-verified beneficiary mutations without assuming impossible client-side taint visibility; (2) uses Laplace + MacKay OOD tempering to route unfamiliar frameworks to ₹20 <code>step_up</code> instead of ₹500 false blocks; and (3) isolates LLM investigation (HRCIA) off the &lt;100 ms critical path.</p>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">8</span> Evaluation Plan</h2>
+      <p>Using Playwright/Browser-Use/httpx runners, consented volunteer traces, and PaySim/BAF/Aalto priors (850 Train / 300 Cal / 350 principal-disjoint Test holding out unseen Selenium-Stealth, LangGraph-API, and split-smurfing), we report Macro-F1, per-class P/R, Hard-Mode recall, ROC-AUC/PR-AUC, Expected Rupee Cost/1,000 sessions (1,000-rep bootstrap 95% CIs vs. Allow-All, Simple Rules, Static AP2, and Uncalibrated GBDT), ECE, ablations, 100% reason coverage, and 5,000-call CPU p50/p95 latency.</p>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">9</span> Responsible Design</h2>
+      <p>Accessibility/screen-reader users and verified recurring agents cannot be hard-blocked on timing alone (passkey <code>step_up</code> fallback). Browser capture strips <code>event.key</code> characters into <code>DIGIT</code>/<code>ALPHA</code> classes under written DPDP-aligned consent with HMAC-SHA256 hashing. Decisions log hash-chained WORM TreeSHAP reasons; HRCIA is read-only with regex sanitization, human-only final action, and a global HNP kill-switch.</p>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">10</span> Feasibility and Risks</h2>
+      <p>Four members split ML/calibration, FastAPI/SD-JWT/SQLite WAL engineering, multi-harness/Hard-Mode simulation &amp; HRCIA, and MockBank/human-study/UI on an open-source Python 3.12 CPU stack. Risks—synthetic timing artifacts, API-only sparsity, and LLM timeouts—are mitigated via overlapping Aalto timing priors, missing-modality variance inflation, and &lt;15 ms deterministic SQL Hold fallback.</p>
+    </section>
+
+    <footer>
+      VeriMandate · Perfios × Techfest, IIT Bombay — Agentic AI in BFSI: Hackathon 2026 (Round 1)
+    </footer>
+  </main>
+
+  <div id="lightbox" class="lightbox" onclick="this.classList.remove('open')">
+    <img src="./architecture.png" alt="VeriMandate Architecture Diagram (Full Resolution)" />
+  </div>
+</body>
+</html>
